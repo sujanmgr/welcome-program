@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome Program, Dhawalagiri Multiple Campus Baglung</title>
+
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <section class="banner" id="banner" inert>
+    <header>
+      <h1 id="campus"></h1>
+         <p id="title"></p>
+      <p id="message"></p>
+        <h2 class="marquee" aria-label="BICTE First Semester"><div aria-hidden="true"><span></span><span></span></div></h2>
+    
+    </header>
+    <div class="photo" role="img" aria-label="Dhawalagiri Multiple Campus"></div>
+    <div class="info">
+      <div class="date">Date: <span id="date"></span></div>
+      <div class="org"><span>Organizers</span><b>Bicte 3rd Semester(2082 Batch)</b></div>
+    </div>
+  </section>
+
+  <div class="glow-lamp gl-left" aria-hidden="true"><svg viewBox="0 0 200 190"><g class="fl"><path d="M100 20C135 60 122 92 100 92S65 60 100 20Z" fill="#ff9a1f"/><path d="M100 48C117 70 111 90 100 90S83 70 100 48Z" fill="#fff3a0"/></g><path d="M30 95H170Q160 140 100 140T30 95Z" fill="#d99a20" stroke="#ffe08a" stroke-width="4"/><path d="M88 138H112L118 168H145V182H55V168H82Z" fill="#b87d12"/></svg></div>
+  <div class="glow-lamp gl-right" aria-hidden="true"><svg viewBox="0 0 200 190"><g class="fl"><path d="M100 20C135 60 122 92 100 92S65 60 100 20Z" fill="#ff9a1f"/><path d="M100 48C117 70 111 90 100 90S83 70 100 48Z" fill="#fff3a0"/></g><path d="M30 95H170Q160 140 100 140T30 95Z" fill="#d99a20" stroke="#ffe08a" stroke-width="4"/><path d="M88 138H112L118 168H145V182H55V168H82Z" fill="#b87d12"/></svg></div>
+
+  <div class="curtain left"></div><div class="curtain right"></div>
+
+  <div class="lampbox">
+    <button class="lamp" id="lamp" aria-label="Light the lamp">
+      <svg viewBox="0 0 200 190">
+        <g class="flame"><path d="M100 20C135 60 122 92 100 92S65 60 100 20Z" fill="#ff9a1f"/><path d="M100 48C117 70 111 90 100 90S83 70 100 48Z" fill="#fff3a0"/></g>
+        <path d="M30 95H170Q160 140 100 140T30 95Z" fill="#d99a20" stroke="#ffe08a" stroke-width="4"/>
+        <path d="M88 138H112L118 168H145V182H55V168H82Z" fill="#b87d12"/>
+      </svg>
+    </button>
+    <p id="hint" aria-live="polite"></p>
+  </div>
+</main>
+
+<!-- Bottom-left lamp -->
+<button type="button" class="diya diya--left" id="diya-left" aria-label="Light the lamp" aria-pressed="false">
+  <span class="diya__halo"></span>
+  <span class="diya__flame"></span>
+  <span class="diya__wick"></span>
+  <span class="diya__bowl"></span>
+  <span class="diya__base"></span>
+</button>
+
+<!-- Bottom-right lamp -->
+<button type="button" class="diya diya--right" id="diya-right" aria-label="Light the lamp" aria-pressed="false">
+  <span class="diya__halo"></span>
+  <span class="diya__flame"></span>
+  <span class="diya__wick"></span>
+  <span class="diya__bowl"></span>
+  <span class="diya__base"></span>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -53,13 +53,46 @@ body{
 }
 
 header{
+  position:relative;
   background:var(--navy);
   color:#fff;
-  padding:calc(18px + var(--safe-top)) 12px 18px;
+  /* extra horizontal padding so centered heading clears the logo */
+  padding:calc(18px + var(--safe-top)) clamp(64px,9vw,110px) 18px;
   border-bottom:6px solid var(--gold);
+
 }
 
 header p{ font-size:clamp(1rem,2.6vw,1.4rem); }
+
+  .logo{
+  position:absolute;
+  top:calc(12px + var(--safe-top));
+  left:calc(16px + var(--safe-left));
+  width:clamp(44px,5.5vw,68px);
+  height:clamp(44px,5.5vw,68px);
+  object-fit:contain;
+  background:rgba(255,248,231,.95);
+  border:2px solid var(--gold);
+  border-radius:50%;
+  padding:4px;
+  box-shadow:0 3px 12px rgba(0,0,0,.4);
+  z-index:1;
+}
+
+
+/* Top-left corner logo */
+.logo-corner{
+  position:absolute;
+  top:calc(14px + var(--safe-top));
+  left:calc(16px + var(--safe-left));
+  width:clamp(46px,5.5vw,68px);
+  height:clamp(46px,5.5vw,68px);
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 3px 12px rgba(0,0,0,.45);
+  z-index:2;
+}
+ 
 
 h1{
   font:400 clamp(1.8rem,5vw,3.2rem)/1.25 "Playfair Display", serif;

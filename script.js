@@ -6,6 +6,10 @@ const CONFIG={
   date:"Paush 7, 2083"
 };
 
+const SEMESTER="BICTE First Semester(2083 Batch)";
+document.querySelectorAll(".marquee span").forEach(e=>e.textContent=SEMESTER);
+for(const k in CONFIG) document.getElementById(k).textContent=CONFIG[k];
+
 const SEMESTER="BICTE First Semester(2083 batch)";
 const MARQUEE_TEXT=Array(8).fill(SEMESTER).join("     •     ");
 document.querySelectorAll(".marquee span").forEach(e=>e.textContent=MARQUEE_TEXT);

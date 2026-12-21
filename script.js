@@ -7,14 +7,43 @@ const CONFIG={
 };
 
 const SEMESTER="BICTE First Semester(2083 Batch)";
-document.querySelectorAll(".marquee span").forEach(e=>e.textContent=SEMESTER);
-for(const k in CONFIG) document.getElementById(k).textContent=CONFIG[k];
 
-const SEMESTER="BICTE First Semester(2083 batch)";
-const MARQUEE_TEXT=Array(8).fill(SEMESTER).join("     •     ");
-document.querySelectorAll(".marquee span").forEach(e=>e.textContent=MARQUEE_TEXT);
+// Fill each marquee span to at least 100vw so it slides full edges
+function setupMarquee(){
+  const marquee = document.querySelector(".marquee");
+  if(!marquee) return;
+
+  const track = marquee.querySelector("div");
+  const spans = marquee.querySelectorAll("span");
+  const piece = "     •     " + SEMESTER;
+
+  let text = SEMESTER;
+  // Repeat enough to cover the full screen width (no gaps on wide monitors)
+  while (spans[0].scrollWidth < window.innerWidth) {
+    text += piece;
+    spans[0].textContent = text;
+    if (text.length > 600) break;
+  }
+  spans[0].textContent = text;
+  spans[1].textContent = text;
+
+  // Keep original speed (~90 px/s) — no speed increase
+  const speed = 90;
+  track.style.animationDuration = (spans[0].scrollWidth / speed) + "s";
+}
+
+for(const k in CONFIG) document.getElementById(k).textContent=CONFIG[k];
+setupMarquee();
 
 const $=id=>document.getElementById(id), stage=$("stage"), hint=$("hint");
+
+function lightSideDiyas(){
+  document.querySelectorAll(".diya--left, .diya--right").forEach(d=>{
+    d.classList.add("is-lit");
+    d.setAttribute("aria-pressed","true");
+    d.setAttribute("aria-label","Lamp is lit");
+  });
+}
 
 $("lamp").onclick=()=>{
   if(stage.classList.contains("lit")) return;
@@ -22,28 +51,17 @@ $("lamp").onclick=()=>{
   hint.textContent="Welcome!";
   $("banner").inert=false;
 
-  // Start petals & balloons after curtains begin opening
   setTimeout(()=>{
     petals();
     balloons(14);
   },1200);
 
-  // Light left & right diyas after curtain finishes opening
-  setTimeout(()=>{
-    document.querySelectorAll(".diya--left, .diya--right").forEach(d=>{
-      d.classList.add("is-lit");
-      d.setAttribute("aria-pressed","true");
-      d.setAttribute("aria-label","Extinguish the lamp");
-    });
-  },1600);
+  setTimeout(lightSideDiyas,1600);
 };
 
-// Optional manual toggle for left/right diyas
-document.querySelectorAll(".diya").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    const lit=btn.classList.toggle("is-lit");
-    btn.setAttribute("aria-pressed",String(lit));
-    btn.setAttribute("aria-label",lit ? "Extinguish the lamp" : "Light the lamp");
+document.querySelectorAll(".diya").forEach(d=>{
+  d.addEventListener("click",()=>{
+    if(stage.classList.contains("open")) lightSideDiyas();
   });
 });
 
@@ -77,7 +95,7 @@ function balloons(count = 14) {
         bottom: -80px;
         border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
         pointer-events: none;
-        z-index: 2;
+        z-index: 4;
         opacity: 0;
         will-change: transform, translate, rotate, opacity;
         box-shadow:
